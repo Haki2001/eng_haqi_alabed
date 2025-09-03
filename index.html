@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fresh Coolers | Juices & Ice Cream</title>
+  <meta name="description" content="Fresh Coolers: Natural juices and premium ice cream with innovative flavors. Order now and enjoy fast delivery and daily offers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#69813d;
+      --card:#141823cc;
+      --muted:#9aa0a6;
+      --brand:#ff5ea5;
+      --brand-2:#7ce7ff;
+      --accent:#ffd166;
+      --ok:#00e7a7;
+      --danger:#ff5b5b;
+      --radius:22px;
+      --shadow:0 20px 40px rgba(0,0,0,.2);
+      --glass:backdrop-filter: blur(10px);
+      --grad:linear-gradient(135deg,var(--brand) 0%,#ff7fd2 25%,var(--brand-2) 75%,#5ee7ff 100%);
+      --grad-soft:radial-gradient(1200px 1200px at 100% -10%,rgba(255,94,165,.25),transparent 40%),
+                  radial-gradient(1200px 1200px at -10% 120%,rgba(124,231,255,.25),transparent 40%),
+                  linear-gradient(180deg,#0e0f13 0%,#0a0b0f 100%);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:#fff;font-family:"Cairo",system-ui,-apple-system;scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin:auto}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(10,11,15,.6);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:var(--grad);box-shadow:0 6px 16px rgba(255,94,165,.45)}
+    .links{display:flex;gap:18px;font-weight:600}
+    .cta{padding:10px 16px;border-radius:999px;background:var(--grad);box-shadow:0 10px 20px rgba(255,94,165,.35);transition:transform .15s ease}
+    .cta:hover{transform:translateY(-2px)}
+    .hero{position:relative;isolation:isolate;background:var(--grad-soft)}
+    .hero .bg{position:absolute;inset:0;z-index:-1;opacity:.35;background:url('image/pexels-shameel-mukkath-3421394-14930482.jpg') center/cover no-repeat;filter:saturate(1.2) contrast(1.1);}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:64px 0 40px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+    .hero h1{font-size:48px;line-height:1.15;margin:16px 0}
+    .hero p{color:var(--muted);font-size:18px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+    .btn{padding:14px 18px;border-radius:14px;font-weight:800;display:inline-flex;align-items:center;gap:10px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.12);background:rgba(20,24,35,.6);transition:transform .15s ease,background .2s}
+    .btn-primary{background:var(--grad);border:none}
+    .btn:hover{transform:translateY(-2px)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+    .stat{padding:16px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);}
+    .stat h3{margin:0;font-size:28px}
+    .stat span{color:var(--muted);font-size:14px}
+    .hero-card{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);}
+    .hero-card img{display:block;width:100%;height:100%;object-fit:cover}
+    .hero-sticker{position:absolute;left:14px;bottom:14px;background:#0d1117cc;border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:14px;font-weight:700}
+    .offer{margin-top:30px;padding:14px;border:1px dashed rgba(255,255,255,.25);border-radius:16px;background:linear-gradient(90deg,rgba(255,209,102,.15),rgba(255,94,165,.12));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .offer strong{font-size:18px}
+    section{padding:70px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px}
+    .section-head h2{margin:0;font-size:34px}
+    .section-head p{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product .img{position:relative;height:230px;border-radius:16px;overflow:hidden}
+    .product .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .35s ease}
+    .product:hover .img img{transform:scale(1.08)}
+    .price{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .price .now{font-weight:900;font-size:22px}
+    .price .old{color:var(--muted);text-decoration:line-through}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.06);font-weight:700}
+    .stars{letter-spacing:1px}
+    .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{position:relative}
+    .quote:before{content:"\201C";position:absolute;inset-inline-start:10px;top:-10px;font-size:54px;color:rgba(255,255,255,.15)}
+    .cta-wide{position:relative;padding:24px;border-radius:18px;background:var(--grad);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    details{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px}
+    summary{cursor:pointer;font-weight:800}
+    details p{color:var(--muted)}
+    footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.08);background:#0b0d12}
+    .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+    .tiny{color:var(--muted);font-size:14px}
+    .copyright{margin-top:14px;color:var(--muted);font-size:13px}
+    @media (max-width: 1100px){
+      .hero-inner{grid-template-columns:1fr}
+      .menu{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .testis{grid-template-columns:repeat(2,1fr)}
+      .foot{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .links{display:none}
+      .hero h1{font-size:36px}
+      .menu{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .testis{grid-template-columns:1fr}
+      .faq{grid-template-columns:1fr}
+      .foot{grid-template-columns:1fr}
+    }
+    .input{width:100%;padding:12px 14px;margin:6px 0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff}
+    h4{margin:0 0 10px}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home"><span class="logo"></span><span>Fresh Coolers</span></a>
+      <div class="links">
+        <a href="#benefits">Benefits</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="https://wa.me/9647769484009" target="_blank" class="cta">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="bg"></div>
+    <div class="container hero-inner">
+      <div>
+        <div class="badge"><span class="pill">100% Natural</span><span class="pill">Fast Cold Delivery</span></div>
+        <h1>Natural Coolers with Innovative Flavors</h1>
+        <p>Fresh juices and creamy ice cream with special blends. Designed as a landing page with clear offer, benefits, reviews, and strong calls to action.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#order">Order Now</a>
+          <a class="btn" href="#menu">Browse Menu</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><h3>+25k</h3><span>Happy Customers</span></div>
+          <div class="stat"><h3>4.9/5</h3><span>Rating</span></div>
+          <div class="stat"><h3>20 min</h3><span>Delivery Avg</span></div>
+        </div>
+        <div class="offer">
+          <strong>Weekly Offer: 20% OFF Family Pack</strong>
+          <a class="cta" href="#order">Get Discount</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img alt="Cocktail & Ice Cream" src="image/uyuuyyy.jpg" />
+        <div class="hero-sticker">New Seasonal Flavors</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Choose Fresh?</h2>
+        <p>Natural ingredients, professional preparation, unmatched service.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>🍓 100% Natural</h3><p class="tiny">Fresh fruits daily, no preservatives.</p></div>
+        <div class="card"><h3>🚚 Fast Cold Delivery</h3><p class="tiny">Delivered chilled in 20–30 minutes.</p></div>
+        <div class="card"><h3>✨ Innovative Flavors</h3><p class="tiny">Strawberry pistachio, lemon mint honey, and more.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2>Most Popular Menu</h2>
+        <p>Order directly from the section.</p>
+      </div>
+      <div class="menu">
+        <article class="card product">
+          <div class="img"><img alt="Mango Smoothie" src="image/pexels-kindelmedia-8215110.jpg" /></div>
+          <h3>Fresh Mango Smoothie</h3>
+          <p class="tiny">Mango with Greek yogurt and honey.</p>
+          <div class="price"><span class="now">IQD 6,000</span><span class="old">IQD 7,500</span></div>
+          <div class="actions"><a class="btn btn-primary" href="#order">Add</a><span class="pill">230 cal</span></div>
+        </article>
+        <article class="card product">
+          <div class="img"><img alt="Strawberry Ice Cream" src="image/hhhttt.jpg" /></div>
+          <h3>Strawberry Pistachio Ice Cream</h3>
+          <p class="tiny">Creamy with roasted pistachios.</p>
+          <div class="price"><span class="now">IQD 4,500</span></div>
+          <div class="actions"><a class="btn btn-primary" href="#order">Add</a><span class="pill">Halal</span></div>
+        </article>
+        <article class="card product">
+          <div class="img"><img alt="Lemon Mint" src="image/kkkkkk.jpg" /></div>
+          <h3>Lemon Mint Cooler</h3>
+          <p class="tiny">Refreshing lemon with fresh mint.</p>
+          <div class="price"><span class="now">IQD 3,000</span></div>
+          <div class="actions"><a class="btn btn-primary" href="#order">Add</a><span class="pill">Seasonal</span></div>
+        </article>
+        <article class="card product">
+          <div class="img"><img alt="Fruit Cocktail" src="image/dddddd.jpg" /></div>
+          <h3>Special Fruit Cocktail</h3>
+          <p class="tiny">Mix of berries, kiwi, banana & chia.</p>
+          <div class="price"><span class="now">IQD 7,000</span></div>
+          <div class="actions"><a class="btn btn-primary" href="#order">Add</a><span class="pill">High Fiber</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head"><h2>What Customers Say</h2><p>Trust with every order.</p></div>
+      <div class="testis">
+        <div class="card quote"><div class="stars">★★★★★</div><p>Best ice cream ever! Fast delivery.</p><div class="tiny">— Nasreen, Baghdad</div></div>
+        <div class="card quote"><div class="stars">★★★★★</div><p>New flavors every week, affordable price.</p><div class="tiny">— Ali, Basra</div></div>
+        <div class="card quote"><div class="stars">★★★★☆</div><p>Lemon mint is incredibly refreshing.</p><div class="tiny">— Maryam, Erbil</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="container">
+      <div class="cta-wide">
+        <div><h3 style="margin:0">Ready to refresh?</h3><p class="tiny">Order now & get 20% OFF first order.</p></div>
+        <a href="https://wa.me/9647769484009" target="_blank" class="btn btn-primary">Order via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head"><h2>FAQ</h2><p>Most common questions.</p></div>
+      <div class="faq">
+        <details open>
+          <summary>Do you deliver to all Iraqi cities?</summary>
+          <p>Yes, delivery is available in all major cities, with average 20–40 minutes inside city centers.</p>
+        </details>
+        <details>
+          <summary>Are juices really 100% natural?</summary>
+          <p>Absolutely! We use only fresh fruits, no artificial additives or preservatives.</p>
+        </details>
+        <details>
+          <summary>Do you offer family packs?</summary>
+          <p>Yes, with special discounts for families and weekly offers.</p>
+        </details>
+        <details>
+          <summary>How to order easily?</summary>
+          <p>Simply click “Order via WhatsApp” and send us your request directly.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div><h4>Fresh Coolers</h4><p class="tiny">Natural juices & ice cream with love from Baghdad.</p></div>
+        <div><h4>Menu</h4><a class="tiny" href="#menu">Juices</a><br><a class="tiny" href="#menu">Ice Cream</a><br><a class="tiny" href="#menu">Cocktails</a></div>
+        <div><h4>Explore</h4><a class="tiny" href="#benefits">Benefits</a><br><a class="tiny" href="#reviews">Reviews</a><br><a class="tiny" href="#faq">FAQ</a></div>
+        <div><h4>Contact</h4>
+  <a class="tiny" href="https://wa.me/9647769484009" target="_blank">💬 WhatsApp</a><br>
+  <a class="tiny" href="tel:+9647769484009">📱 Phone</a><br>
+  <a class="tiny" href="https://instagram.com/hqy1930" target="_blank">📷 Instagram</a>
+</div>
+
+      <div class="copyright">© 2025 Fresh Coolers. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
